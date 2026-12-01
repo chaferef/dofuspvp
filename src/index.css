@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: #0e1319;
+    color: #f1ece1;
+  }
+
+  body.stream-overlay,
+  body.stream-overlay #root,
+  html.stream-overlay-root {
+    background-color: transparent !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes css-particle-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--px, 0px)), calc(-50% + var(--py, -24px))) scale(0.2);
+  }
+}
+
+.css-particle {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: css-particle-burst 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .css-particle {
+    animation-duration: 120ms;
+  }
+  .obs-confetti-piece,
+  .obs-record-flash {
+    animation-duration: 120ms !important;
+  }
+}
+
+@keyframes obs-confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--cx, 40px), var(--cy, 50px)) rotate(var(--cr, 240deg)) scale(0.5);
+  }
+}
+
+@keyframes obs-record-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.85), 0 0 28px rgba(251, 191, 36, 0.75);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.25), 0 0 36px rgba(245, 158, 11, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(251, 191, 36, 0), 0 10px 25px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.obs-confetti-piece {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 2px;
+  will-change: transform, opacity;
+  animation: obs-confetti-burst 1600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.obs-record-flash {
+  animation: obs-record-flash 1200ms ease-out 2;
+}
+
+/* Subtle custom scrollbars for chat and roster lists */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(14, 19, 25, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(234, 179, 8, 0.45);
+}
